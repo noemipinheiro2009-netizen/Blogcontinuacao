@@ -49,12 +49,20 @@
 </body>
 <script>
     const botoes = document.querySelectorAll ("button") ;
+
     botoes.forEach ( function (botao) {
+        let curtiu = false;
         botao.addEventListener ("click", botaoClicado) ;// addEventListener e function ficam vigiando o botão. Assim que alguém clica nele, o código entra apenas na caixinha do <span> e aumenta o valor atual em +1.
         function botaoClicado(){
             console.log("fui clicado");
              let texto = botao.querySelector ("span");
-            texto.textContent++;
+            if (curtiu === false){
+                   texto.textContent++;
+                   curtiu = true;  
+            }  else {
+                texto.textContent--;
+                curtiu = false;
+            }
         }
 
     })
